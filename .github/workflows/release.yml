@@ -115,6 +115,18 @@ jobs:
             git push origin main
           fi
 
+      - name: Build flinx_garage.zip
+        run: |
+          set -euo pipefail
+          # hacs.json sets zip_release, so HACS installs this asset instead of
+          # the source tree, and its download count is what HACS shows as
+          # "Downloads". The zip holds the contents of
+          # custom_components/flinx_garage at its top level, as HACS expects.
+          # git archive takes the committed tree (with the version bump), so
+          # no __pycache__ or stray files.
+          git archive --format=zip -o "$RUNNER_TEMP/flinx_garage.zip" HEAD:custom_components/flinx_garage
+          unzip -l "$RUNNER_TEMP/flinx_garage.zip"
+
       - name: Create release
         env:
           VERSION: ${{ inputs.version }}
@@ -123,9 +135,10 @@ jobs:
         run: |
           set -euo pipefail
           # Tag the exact commit this run produced, so a concurrent push to main
-          # cannot retarget the release.
+          # cannot retarget the release. The zip goes up with the release
+          # itself: a release HACS sees without it fails to install.
           args=(--title "v$VERSION" --target "$(git rev-parse HEAD)" --generate-notes)
           if [ "$PRERELEASE" = "true" ]; then
             args+=(--prerelease)
           fi
-          gh release create "v$VERSION" "${args[@]}"
+          gh release create "v$VERSION" "$RUNNER_TEMP/flinx_garage.zip" "${args[@]}"

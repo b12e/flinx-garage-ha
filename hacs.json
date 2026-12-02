@@ -1,4 +1,6 @@
 {
   "name": "F-LINX Garage Door",
-  "homeassistant": "2025.2.0"
+  "homeassistant": "2025.2.0",
+  "zip_release": true,
+  "filename": "flinx_garage.zip"
 }
