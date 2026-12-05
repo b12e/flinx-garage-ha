@@ -12,6 +12,7 @@
   "categories": ["blinds_curtains"],
   "codeowners": ["@b12e"],
   "config_flow": true,
+  "connectivity": ["bluetooth", "cloud"],
   "dependencies": ["bluetooth_adapters"],
   "documentation": "https://github.com/b12e/flinx-garage-ha",
   "iot_class": "cloud_push",
