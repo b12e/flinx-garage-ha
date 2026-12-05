@@ -16,7 +16,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/flinx-logo-on-dark.svg"><img src="docs/images/flinx-logo-on-light.svg" alt="F-LinX" height="40"></picture>
 
-[Features](#features) · [How it works](#how-it-works) · [Installation](#installation) · [Connection modes](#connection-modes) · [Dashboard](#dashboard-shortcuts)
+[Features](#features) · [How it works](#how-it-works)  <!-- ha-marketplace:exclude-start --> · [Installation](#installation) <!-- ha-marketplace:exclude-end --> · [Connection modes](#connection-modes) · [Dashboard](#dashboard-shortcuts)
 
 </div>
 
